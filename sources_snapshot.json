@@ -506,5 +506,350 @@
    "0.08",
    "0.04"
   ]
+ ],
+ "microsoft_sites_fy25": [
+  [
+   "Auckland",
+   "New Zealand",
+   "19,465",
+   "–",
+   ""
+  ],
+  [
+   "Busan",
+   "South Korea",
+   "196,701",
+   "7",
+   ""
+  ],
+  [
+   "Jakarta",
+   "Indonesia",
+   "22,172",
+   "84",
+   ""
+  ],
+  [
+   "Kuala Lumpur",
+   "Malaysia",
+   "19,971",
+   "23",
+   ""
+  ],
+  [
+   "Melbourne",
+   "Australia",
+   "12,821",
+   "9",
+   ""
+  ],
+  [
+   "Singapore",
+   "Singapore",
+   "338,845",
+   "423",
+   "99"
+  ],
+  [
+   "Sydney",
+   "Australia",
+   "7,704",
+   "8",
+   ""
+  ],
+  [
+   "Taipei",
+   "Taiwan",
+   "81,671",
+   "4",
+   ""
+  ],
+  [
+   "Copenhagen",
+   "Denmark",
+   "29,964",
+   "3",
+   ""
+  ],
+  [
+   "Dublin",
+   "Ireland",
+   "1,308,581",
+   "18",
+   ""
+  ],
+  [
+   "Gävle – Sandviken",
+   "Sweden",
+   "704,549",
+   "14",
+   ""
+  ],
+  [
+   "Hollands Kroon",
+   "Netherlands",
+   "1,291,170",
+   "46",
+   ""
+  ],
+  [
+   "Madrid",
+   "Spain",
+   "22,588",
+   "15",
+   ""
+  ],
+  [
+   "Malmo",
+   "Sweden",
+   "41,681",
+   "1",
+   ""
+  ],
+  [
+   "Milan",
+   "Italy",
+   "46,989",
+   "6",
+   ""
+  ],
+  [
+   "Vienna",
+   "Austria",
+   "13,849",
+   "4",
+   ""
+  ],
+  [
+   "Warsaw",
+   "Poland",
+   "82,613",
+   "2",
+   ""
+  ],
+  [
+   "Ashburn (VA)",
+   "United States of America",
+   "828,925",
+   "239",
+   ""
+  ],
+  [
+   "Atlanta (GA)",
+   "United States of America",
+   "11,718",
+   "19",
+   ""
+  ],
+  [
+   "Boydton (VA)",
+   "United States of America",
+   "3,113,847",
+   "362",
+   ""
+  ],
+  [
+   "Cheyenne (WY)",
+   "United States of America",
+   "1,091,460",
+   "188",
+   ""
+  ],
+  [
+   "Chicago (IL)",
+   "United States of America",
+   "369,328",
+   "204",
+   ""
+  ],
+  [
+   "Des Moines (IA)",
+   "United States of America",
+   "2,152,335",
+   "264",
+   ""
+  ],
+  [
+   "East Wenatchee (WA)",
+   "United States of America",
+   "299,727",
+   "51",
+   ""
+  ],
+  [
+   "Manassas (VA)",
+   "United States of America",
+   "39,968",
+   "11",
+   ""
+  ],
+  [
+   "Phoenix (AZ)",
+   "United States of America",
+   "954,206",
+   "981",
+   ""
+  ],
+  [
+   "Queretaro",
+   "Mexico",
+   "6,362",
+   "19",
+   ""
+  ],
+  [
+   "Quincy (WA)",
+   "United States of America",
+   "1,381,569",
+   "1,292",
+   "74"
+  ],
+  [
+   "San Antonio (TX)",
+   "United States of America",
+   "1,440,710",
+   "420",
+   "79"
+  ]
+ ],
+ "meta_sites_2025": [
+  [
+   "Data centers total",
+   "24,523,035",
+   "1,145",
+   "753"
+  ],
+  [
+   "Altoona (IA)",
+   "2,124,570",
+   "54",
+   "35"
+  ],
+  [
+   "Clonee (Ireland)",
+   "1,182,516",
+   "144",
+   "37"
+  ],
+  [
+   "DeKalb (IL)",
+   "591,002",
+   "16",
+   "1"
+  ],
+  [
+   "Eagle Mountain (UT)",
+   "1,303,626",
+   "43",
+   "31"
+  ],
+  [
+   "Forest City (NC)",
+   "623,445",
+   "5",
+   "2"
+  ],
+  [
+   "Fort Worth (TX)",
+   "1,214,517",
+   "61",
+   "48"
+  ],
+  [
+   "Gallatin (TN)",
+   "552,308",
+   "47",
+   "33"
+  ],
+  [
+   "Henrico (VA)",
+   "1,222,949",
+   "27",
+   "26"
+  ],
+  [
+   "Huntsville (AL)",
+   "1,147,715",
+   "93",
+   "85"
+  ],
+  [
+   "Kansas City (MO)",
+   "166,464",
+   "12",
+   "8"
+  ],
+  [
+   "Kuna (ID)",
+   "33,181",
+   "1",
+   "0"
+  ],
+  [
+   "Los Lunas (NM)",
+   "1,402,163",
+   "83",
+   "40"
+  ],
+  [
+   "Luleå (Sweden)",
+   "528,979",
+   "9",
+   "6"
+  ],
+  [
+   "Mesa (AZ)",
+   "304,213",
+   "81",
+   "60"
+  ],
+  [
+   "New Albany (OH)",
+   "626,717",
+   "13",
+   "10"
+  ],
+  [
+   "Odense (Denmark)",
+   "623,551",
+   "76",
+   "38"
+  ],
+  [
+   "Prineville (OR)",
+   "2,220,881",
+   "61",
+   "38"
+  ],
+  [
+   "Sarpy (NE)",
+   "1,674,620",
+   "36",
+   "22"
+  ],
+  [
+   "Stanton Springs (GA)",
+   "1,513,186",
+   "33",
+   "27"
+  ],
+  [
+   "Temple (TX)",
+   "20,982",
+   "0",
+   "0"
+  ],
+  [
+   "Leased data center facilities",
+   "4,961,290",
+   "249",
+   "204"
+  ],
+  [
+   "Other data center-related facilities",
+   "484,161",
+   "1",
+   "0"
+  ]
  ]
 }

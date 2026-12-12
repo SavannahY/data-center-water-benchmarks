@@ -5,9 +5,10 @@ Two kinds of row, distinguished by `metric`:
   - wue: litres of site water per kWh of IT energy (The Green Grid / ISO/IEC 30134-9),
     as each operator or body publishes it.
   - site_volume: a site's yearly water withdrawal, discharge and consumption in
-    million US gallons (Google publishes these per location).
+    million US gallons or million litres, whichever the publisher prints (Google, Microsoft
+    and Meta publish these per location). Microsoft and Meta also print electricity per location.
 Values are copied exactly as published; nothing is estimated or converted except
-the litre column on site_volume rows (US gallons × 3.785411784).
+the consumption_million_litres column on Google's rows (US gallons × 3.785411784).
 
     python3 build.py
 """
@@ -18,14 +19,16 @@ import pathlib
 HERE = pathlib.Path(__file__).parent
 RETRIEVED = "2026-10-11"
 RETRIEVED_AI = "2026-10-12"
-VERSION = "2026.10.22.2"
+RETRIEVED_OPS = "2026-12-12"
+VERSION = "2026.12.12"
 L_PER_GAL = 3.785411784
 
 FIELDS = ["id", "publisher", "metric", "scope", "facility_or_region", "country", "period",
           "wue_l_per_kwh", "withdrawal_million_gal", "discharge_million_gal", "consumption_million_gal",
           "consumption_million_litres", "source_title", "source_url", "source_date", "retrieved", "notes",
           "energy_wh_per_prompt", "water_ml_per_prompt", "water_million_litres", "water_scope",
-          "value", "unit", "figure_type"]
+          "value", "unit", "figure_type",
+          "withdrawal_million_litres", "discharge_million_litres", "electricity_mwh", "non_potable_pct"]
 
 GOOGLE_URL = "https://sustainability.google/files/google-2026-environmental-report.pdf"
 GOOGLE_TITLE = "Google 2026 Environmental Report (FY2025), table 'Water use by data center location'"
@@ -237,6 +240,63 @@ def rows():
         figure_type="model_estimate", source_title=tt[0], source_url=tt[1], source_date=tt[2], retrieved="2026-10-22",
         notes="'approximately 25 billion gallons of water, or 0.4% of the state's total water use in 2025'; 'By 2030, this demand could increase up to 2.7%'.")
 
+    # ── v2026.12.12: water by location from Microsoft and Meta, company totals, OpenAI's measured per-query figures ──
+    o = dict(retrieved=RETRIEVED_OPS)
+    n0 = lambda v: v.replace(",", "")
+    msu = "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
+    mst = "Microsoft 2026 Environmental Data Fact Sheet"
+    iso = {"New Zealand": "NZ", "South Korea": "KR", "Indonesia": "ID", "Malaysia": "MY", "Australia": "AU", "Singapore": "SG", "Taiwan": "TW",
+           "Denmark": "DK", "Ireland": "IE", "Sweden": "SE", "Netherlands": "NL", "Spain": "ES", "Italy": "IT", "Austria": "AT", "Poland": "PL",
+           "United States of America": "US", "Mexico": "MX"}
+    for name, ctry, mwh, ml, np in snap["microsoft_sites_fy25"]:
+        blank = ml == "–"
+        add(publisher="Microsoft", metric="site_volume", scope="site", facility_or_region=name, country=iso[ctry],
+            period="FY25 (Jul 2024 to Jun 2025)", withdrawal_million_litres="" if blank else n0(ml), electricity_mwh=n0(mwh), non_potable_pct=np,
+            source_title=mst + ", table 15 'FY25 Datacenter water and electricity use by location'", source_url=msu, source_date="2026",
+            notes=("Printed as a dash: under 1 million litres. " if blank else "") +
+                  "Water withdrawal, owned datacenters under Microsoft's operational control; a location can hold several datacenters. Commissioning is excluded.", **o)
+    add(publisher="Microsoft", metric="site_volume", scope="company", facility_or_region="All operations (datacenters, offices and labs, owned and leased)", country="",
+        period="FY25 (Jul 2024 to Jun 2025)", withdrawal_million_litres="13266", discharge_million_litres="5096", consumption_million_litres="8170",
+        source_title=mst + ", table 8 'Water and effluents'", source_url=msu, source_date="2026",
+        notes="Company-wide, not only datacenters. The 29 locations in table 15 add up to 4,717 million litres; they exclude leased datacenters, commissioning and locations that together are under 1%.", **o)
+    mtu = "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf"
+    mtt = "Meta 2026 Sustainability Report"
+    for name, mwh, wd, cons in snap["meta_sites_2025"]:
+        total = name == "Data centers total"
+        add(publisher="Meta", metric="site_volume", scope="fleet" if total else ("other_sites" if "facilities" in name else "site"),
+            facility_or_region="All data centers" if total else name,
+            country="" if total or "facilities" in name else {"Ireland": "IE", "Sweden": "SE", "Denmark": "DK"}.get(name[name.find("(") + 1:-1], "US"),
+            period="2025", withdrawal_million_gal=n0(wd), consumption_million_gal=n0(cons), electricity_mwh=n0(mwh),
+            source_title=mtt + ", tables 2.1 (electricity), 3.1 (withdrawal) and 3.2 (consumption) by facility", source_url=mtu, source_date="2026",
+            notes="Rounded by Meta to whole million gallons, so small sites can show 0." +
+                  (" The rounded site rows add up to 751 for consumption; the printed total is 753." if total else ""), **o)
+    add(publisher="Meta", metric="wue", scope="fleet", facility_or_region="Owned data centers (annual)", country="", period="2025",
+        wue_l_per_kwh="0.14", source_title=mtt + ", 'Water usage effectiveness (WUE)'", source_url=mtu, source_date="2026",
+        notes="The 2026 report defines annual WUE as total water consumption divided by IT load; the 2025 index described it as withdrawal divided by IT load. The 2021 to 2024 values are the same in both.", **o)
+    add(publisher="Amazon", metric="site_volume", scope="fleet", facility_or_region="Entire global data center footprint", country="", period="2025",
+        value="2.5", unit="billion US gallons withdrawn (about)", figure_type="operator_statement",
+        source_title="Amazon, How much water do Amazon data centers use?", source_url="https://www.aboutamazon.com/news/sustainability/amazon-data-center-water-usage", source_date="2026",
+        notes="'In 2025, we withdrew about 2.5 billion gallons across our entire global data center footprint during the whole year.' No consumption figure or site list is given.", **o)
+    add(publisher="Equinix", metric="site_volume", scope="fleet", facility_or_region="Global portfolio", country="", period="2025",
+        withdrawal_million_litres="6040", discharge_million_litres="1440", consumption_million_litres="4600",
+        source_title="Equinix 2025 Sustainability Report",
+        source_url="https://d1io3yog0oux5.cloudfront.net/_dd4537fcab139e43b5bb871d20079fe3/equinix/db/2197/27037/file/Equinix-Inc_2025_Sustainability-Report.pdf", source_date="2026",
+        notes="36% of sites used water for cooling.", **o)
+    for yr, v in [("2025", "1539657"), ("2024", "1475762"), ("2023", "1581364")]:
+        add(publisher="Digital Realty", metric="site_volume", scope="fleet", facility_or_region="Global portfolio", country="", period=yr,
+            value=v, unit="thousand US gallons (total water use)", figure_type="operator_report",
+            source_title="Digital Realty 2025 Impact Report, Environmental Data table 'Water (kGal)'",
+            source_url="https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf", source_date="2026-05",
+            notes="Potable and non-potable water drawn from suppliers, groundwater and surface water. The report calls it total water consumption but gives no discharge figure, so it is closer to withdrawal.", **o)
+    oai = dict(source_title="Chun, Donnelly, Mohammad and Gaubert (OpenAI), Inference Water and Energy Use (9 Dec 2026), Table 1",
+               source_url="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf", source_date="2026-12-09", **o)
+    add(publisher="OpenAI", metric="per_prompt", scope="median_prompt", facility_or_region="ChatGPT and Codex, median query", country="", period="Jul 2026",
+        energy_wh_per_prompt="0.33", water_ml_per_prompt="0.002", water_scope="on-site cooling (consumption)",
+        notes="Sample of 0.1% of queries; data center records from three cloud providers covering more than a quarter of OpenAI's inference capacity. Electricity generation adds a median 0.91 mL (US sites). OpenAI gives no company water total.", **oai)
+    add(publisher="OpenAI", metric="per_prompt", scope="average_prompt", facility_or_region="ChatGPT and Codex, mean query", country="", period="Jul 2026",
+        energy_wh_per_prompt="2.9", water_ml_per_prompt="0.97", water_scope="on-site cooling (consumption)",
+        notes="The mean is far above the median because long tasks use many more tokens. Electricity generation adds a mean 11 mL (US sites).", **oai)
+
     for n, r in enumerate(out, 1):
         r["id"] = f"water-{n:04d}"
         r.setdefault("retrieved", RETRIEVED)
@@ -250,7 +310,7 @@ def main():
         w.writeheader()
         for r in data:
             w.writerow({k: r.get(k, "") for k in FIELDS})
-    (HERE / "data-center-water.json").write_text(json.dumps({"version": VERSION, "retrieved": RETRIEVED_AI, "rows": data}, indent=1, ensure_ascii=False))
+    (HERE / "data-center-water.json").write_text(json.dumps({"version": VERSION, "retrieved": RETRIEVED_OPS, "rows": data}, indent=1, ensure_ascii=False))
     print(f"{len(data)} rows")
 
 
