@@ -21,6 +21,9 @@ identifiers:
     value: "10.5281/zenodo.23290085"
     description: "Concept DOI (always the latest version)"
   - type: doi
+    value: "10.5281/zenodo.25112713"
+    description: "Version 2026.12.12"
+  - type: doi
     value: "10.5281/zenodo.23559086"
     description: "Version 2026.10.22.2"
   - type: doi
