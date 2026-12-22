@@ -9,7 +9,8 @@ abstract: >
   AWS (global and cloud regions, 2025), Microsoft (global and regions, FY24 and FY25), Equinix and
   Digital Realty (portfolios, 2025), Meta (2020 to 2025); and the European Commission's 2024 EU average WUE from Energy
   Efficiency Directive reporting; and water per AI prompt and per model trained from Google (Gemini),
-  OpenAI (ChatGPT), Microsoft, Mistral AI and Li et al. Values copied exactly as published, with source URL,
+  OpenAI (ChatGPT), Microsoft, Mistral AI and Li et al. US totals from Lawrence Berkeley
+  National Laboratory (2023) and Han et al. (1,451 data centers, 2024). Values copied exactly as published, with source URL,
   period, scope and retrieval date for every row.
 authors:
   - family-names: Say
@@ -20,6 +21,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.23290085"
     description: "Concept DOI (always the latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25518279"
+    description: "Version 2026.12.22"
   - type: doi
     value: "10.5281/zenodo.25112713"
     description: "Version 2026.12.12"
@@ -38,8 +42,8 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.23290086"
     description: "Version 2026.10.11"
-version: "2026.12.12"
-date-released: "2026-12-12"
+version: "2026.12.22"
+date-released: "2026-12-22"
 url: "https://greencalculus.com/data/data-center-water-usage/"
 repository-code: "https://github.com/greencalculus/data-center-water-benchmarks"
 license: CC-BY-4.0
