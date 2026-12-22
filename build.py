@@ -20,7 +20,8 @@ HERE = pathlib.Path(__file__).parent
 RETRIEVED = "2026-10-11"
 RETRIEVED_AI = "2026-10-12"
 RETRIEVED_OPS = "2026-12-12"
-VERSION = "2026.12.12"
+RETRIEVED_US = "2026-12-22"
+VERSION = "2026.12.22"
 L_PER_GAL = 3.785411784
 
 FIELDS = ["id", "publisher", "metric", "scope", "facility_or_region", "country", "period",
@@ -297,6 +298,18 @@ def rows():
         energy_wh_per_prompt="2.9", water_ml_per_prompt="0.97", water_scope="on-site cooling (consumption)",
         notes="The mean is far above the median because long tasks use many more tokens. Electricity generation adds a mean 11 mL (US sites).", **oai)
 
+    # ── v2026.12.22: 1,451 US data centers in 2024, Han et al. ──
+    han = dict(publisher="Han, Wu, Wierman and Ren (UC Riverside, Caltech)", metric="national_estimate", scope="country", country="US",
+               facility_or_region="1,451 data centers in the contiguous US", period="2024", figure_type="model_estimate",
+               source_title="Han, Wu, Wierman and Ren, Every Liter Has a ZIP Code: A Spatiotemporal Assessment of U.S. Data Center Water Consumption Across Subwatersheds, arXiv:2612.11647 (preprint)",
+               source_url="https://arxiv.org/abs/2612.11647", source_date="2026-12", retrieved=RETRIEVED_US)
+    add(value="15.17", unit="billion US gallons (on site)", water_scope="on-site cooling (consumption)",
+        notes="Preprint, not peer reviewed. The sample used 128.1 TWh in 2024, about three-quarters of LBNL's estimate for all US data centers in 2023.", **han)
+    add(value="22.77", unit="billion US gallons (electricity generation, hydropower reservoirs excluded)", water_scope="electricity generation (thermoelectric cooling only)",
+        notes="Cooling water at thermoelectric plants that report to EIA. Leaves out evaporation from hydropower reservoirs, so it is not comparable with LBNL's nearly 800 billion litres (water-0100), which includes it.", **han)
+    add(value="459", unit="million US gallons a day (on site + electricity generation, hydropower reservoirs included)", water_scope="on-site cooling + electricity generation",
+        notes="Appendix A.2: 14.70 billion gallons of on-site fresh water plus 128.1 TWh at LBNL's 4.52 L/kWh (153.0 billion gallons), 167.7 billion gallons a year.", **han)
+
     for n, r in enumerate(out, 1):
         r["id"] = f"water-{n:04d}"
         r.setdefault("retrieved", RETRIEVED)
@@ -310,7 +323,7 @@ def main():
         w.writeheader()
         for r in data:
             w.writerow({k: r.get(k, "") for k in FIELDS})
-    (HERE / "data-center-water.json").write_text(json.dumps({"version": VERSION, "retrieved": RETRIEVED_OPS, "rows": data}, indent=1, ensure_ascii=False))
+    (HERE / "data-center-water.json").write_text(json.dumps({"version": VERSION, "retrieved": RETRIEVED_US, "rows": data}, indent=1, ensure_ascii=False))
     print(f"{len(data)} rows")
 
 
